@@ -30,27 +30,27 @@ public class animator : MonoBehaviour
     // Updateは毎フレーム呼ばれるメソッド
     void Update()
     {
-        if (Gamemaneger.Instance.maingame_bools[1])
+        if (Gamemaneger.Instance.maingame_bools[(int)AtackType.NomalAtack])
         {
             playeratack.playableAsset = Atack1;
             playeratack.Play();
-            Gamemaneger.Instance.maingame_bools[0+1] = false;
+            Gamemaneger.Instance.maingame_bools[(int)AtackType.NomalAtack] = false;
         }
 
-        if (Gamemaneger.Instance.maingame_bools[0])
+        if (Gamemaneger.Instance.maingame_bools[(int)AtackType.ComboAttack])
         {
             playeratack.playableAsset = Atack2;
             playeratack.Play();
-            Gamemaneger.Instance.maingame_bools[0] = false;
+            Gamemaneger.Instance.maingame_bools[(int)AtackType.ComboAttack] = false;
         }
 
-        animation.SetBool("PlayerDie", Gamemaneger.Instance.Die[0]);
+        animation.SetBool("PlayerDie", Gamemaneger.Instance.Die[(int)WhoDie.Player]);
 
-        if (Gamemaneger.Instance.maingame_bools[2])
+        if (Gamemaneger.Instance.maingame_bools[(int)AtackType.ToripleAttack])
         {
             playeratack.playableAsset = Atack3;
             playeratack.Play();
-            Gamemaneger.Instance.maingame_bools[2] = false;
+            Gamemaneger.Instance.maingame_bools[(int)AtackType.ToripleAttack] = false;
         }
     }
 
@@ -69,4 +69,15 @@ public class animator : MonoBehaviour
     {
         Destroy(this.gameObject);
     }
+}
+public enum AtackType
+{
+    NomalAtack=1,
+    ComboAttack=0,
+    ToripleAttack=2,
+}
+public enum WhoDie
+{
+    Player=0,
+    Enemy=1,
 }

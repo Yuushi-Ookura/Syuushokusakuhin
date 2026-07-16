@@ -28,6 +28,7 @@ public class Playermove : MonoBehaviour
    public bool ismove;
 
     [HideInInspector] public BoxCollider Bcollider;
+    [HideInInspector] public bool PlayTaimeLine;
     private void Awake()
     {
         if (Inc == null)
@@ -102,12 +103,12 @@ public class Playermove : MonoBehaviour
         if (!isstop)
         {
             maxtime += Time.deltaTime;
-            if (maxtime > 2 && !Gamemaneger.Instance.Demo)
+            if (maxtime > 2 && !Gamemaneger.Instance.Demo&&!PlayTaimeLine)
             {
                 statacu.EnemyRandmu = Random.Range(0.0f, 101f);
                 maxtime = 0;
             }
-            StartCoroutine(Rand());
+         
 
             Vector3 dir = rs3.velocity.normalized;
             dir.y = 0;
@@ -130,10 +131,7 @@ public class Playermove : MonoBehaviour
        
     }
 
-    IEnumerator Rand()
-    {
-        yield return null;
-    }
+  
 
     public void OnTriggerEnter(Collider other)
     {

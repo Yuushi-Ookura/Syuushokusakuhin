@@ -29,7 +29,7 @@ public class EnemyfirstDie : MonoBehaviour
         {
             case enemy.slime:
                 Gamemaneger.Instance.strings.Add("・スライム");
-                Gamemaneger.Instance.Slimesuu_killCount += 1;
+                Gamemaneger.Instance.Slimesuu_killCount ++;
              
                 Gamemaneger.Instance.Enemynum = 0;
                 Enemy = enemy.Enepty;

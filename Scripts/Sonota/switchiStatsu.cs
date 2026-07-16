@@ -16,7 +16,7 @@ public class switchiStatsu : MonoBehaviour
 
     [SerializeField] UnityEvent Statasu,Quest;
 
-    private bool switchFlag = false;
+  
     // Start is called before the first frame update
     void Start()
     {
@@ -32,7 +32,7 @@ public class switchiStatsu : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        if (!Inputsystem.active)
+        if (Inputsystem.TaimeLinStop)
         {
             if (statasuAction.WasPressedThisFrame())
             {

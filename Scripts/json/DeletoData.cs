@@ -8,6 +8,7 @@ public class DeletoData : MonoBehaviour
     public static DeletoData Ins { get; private set; } 
 
     const string KAKUNINN="本当にデータを削除しますか？\nデータを削除すると元に戻せません。";
+    const float WaitTime = 0.05f;
 
     [SerializeField] TextMeshProUGUI text;
     [SerializeField] string deta;
@@ -62,7 +63,7 @@ public class DeletoData : MonoBehaviour
                 charaudio.Play();
             }
            
-            yield return new WaitForSeconds(0.05f);
+            yield return new WaitForSeconds(WaitTime);
         }
        
         active=true;

@@ -14,7 +14,18 @@ using UnityEngine.InputSystem;
 /// </summary>
 public class Casol : ActionButton
 {
-    const string Actionmap = "Casol";
+    private const string Actionmap = "Casol";
+    private const int MaxArrowIndex = 2; // 矢印の最大インデックス
+    private const int MaxCommandIndex = 2; // コマンドの最大インデックス
+    private const int MaxMpRecovery = 100; // 最大MP回復量
+
+    // MP消費量
+    private const int ComboAttackMpCost = 20;
+    private const int SingleAttackMpCost = 10;
+    private const int ThreeStageAttackMpCost = 30;
+    private const int StaminaRecoveryMpCost = 50;
+    private const int AttackPowerUpMpCost = 80;
+
     // コマンド選択用の矢印オブジェクト配列
     public GameObject[] arrow, UB_Aroow;
     // 矢印マネージャー（矢印全体のON/OFF制御用）
@@ -32,8 +43,6 @@ public class Casol : ActionButton
     public AudioSource source;
     // サウンド音量
     public float volume;
-    
-
 
     [SerializeField] isdamege Player;
 
@@ -49,22 +58,13 @@ public class Casol : ActionButton
     /// </summary>
     void Start()
     {
-        maxMp = 100 +base.statasu.HPup;
+        maxMp = MaxMpRecovery +base.statasu.HPup;
         Gamemaneger.Instance.PlayerTrun = true;
         if (Gamemaneger.Instance.Bossfaite)
         {
             return;
         }
-        // 敵の数によって音量を設定
-        switch (Gamemaneger.Instance.Enemynum)
-        {
-            case 1: volume = 0.04f; break;
-            case 2: volume = 0.4f; break;
-            case 3: volume = 0.2f; break;
-            case 4: volume = 0.2f; break;
-            case 5: volume = 0.3f; break;
-        }
-
+      
         ActionFind();
     }
 
@@ -99,11 +99,7 @@ public class Casol : ActionButton
         {
             return;
         }
-        // ボス戦中は音量を固定
-        if (Gamemaneger.Instance.Bossfaite)
-        {
-            volume = 0.4f;
-        }
+      
         
 
         // 入力によるコマンド選択処理
@@ -118,18 +114,18 @@ public class Casol : ActionButton
         {
             switch (count)
             {
-                case 0: StartCoroutine(atackcomand(0)); break;
-                case 1: StartCoroutine(atackcomand(1)); break;
-                case 2: StartCoroutine(atackcomand(2)); break;
+                case (int)ComandNum.Comand1: StartCoroutine(atackcomand((int)ComandNum.Comand1)); break;
+                case (int)ComandNum.Comand2: StartCoroutine(atackcomand((int)ComandNum.Comand2)); break;
+                case (int)ComandNum.Comand3: StartCoroutine(atackcomand((int)ComandNum.Comand3)); break;
             }
         }
 
         // 縦方向の選択に応じてコマンドを実行
         switch (count_V)
         {
-            case 0: StartCoroutine(comand(1)); break;
-            case 1: StartCoroutine(comand(2)); break;
-            case 2: StartCoroutine(comand(3)); break;
+            case (int)Comand.Atack: StartCoroutine(comand((int)Comand.Atack)); break;
+            case (int)Comand.Magic: StartCoroutine(comand((int)Comand.Magic)); break;
+            case (int)Comand.Zyanken: StartCoroutine(comand((int)Comand.Zyanken)); break;
         }
 
         // コマンド選択中の矢印UI表示制御
@@ -142,10 +138,10 @@ public class Casol : ActionButton
             switch (count)
             {
                 case 0:
-                    arrow[2].SetActive(false);
+                    arrow[MaxArrowIndex].SetActive(false);
                     arrow[1].SetActive(false);
                     break;
-                case 2:
+                case MaxArrowIndex:
                     arrow[0].SetActive(false);
                     break;
             }
@@ -158,8 +154,8 @@ public class Casol : ActionButton
         // コマンドカテゴリ選択中の矢印UI表示制御
         UB_Aroow[count_V].SetActive(true);
         if (count_V > 0) UB_Aroow[count_V - 1].SetActive(false);
-        if (count_V == 0) UB_Aroow[2].SetActive(false);
-        if (count_V == 2) UB_Aroow[0].SetActive(false);
+        if (count_V == 0) UB_Aroow[MaxCommandIndex].SetActive(false);
+        if (count_V == MaxCommandIndex) UB_Aroow[0].SetActive(false);
     }
 
     /// <summary>
@@ -201,12 +197,7 @@ public class Casol : ActionButton
             StartCoroutine(Setactiv(false));
             StartCoroutine(AudioManeger.Ins.AudioPlay(source));
         }
-
-     
-
-      
     }
-
     /// <summary>
     /// コマンド実行用コルーチン。
     /// Zキーまたはコントローラーボタン1でコマンドを実行し、
@@ -216,8 +207,8 @@ public class Casol : ActionButton
     {
         if (Input.GetKeyDown(KeyCode.X) || Input.GetKeyDown(KeyCode.Joystick1Button1) && Gamemaneger.Instance.PlayerTrun)
         {
-            if (Gamemaneger.Instance.Turn || Gamemaneger.Instance.Enemykaihuku||Gamemaneger.Instance.Result
-               ||Gamemaneger.Instance.Select)
+            if (Gamemaneger.Instance.Turn || Gamemaneger.Instance.Enemykaihuku || Gamemaneger.Instance.Result
+               || Gamemaneger.Instance.Select)
             {
                 yield break;
             }
@@ -227,30 +218,27 @@ public class Casol : ActionButton
 
             selection = true;
 
-           
+
             StartCoroutine(AudioManeger.Ins.decision(source));
-           
+
             Gamemaneger.Instance.Select = true;
         }
         yield return null;
     }
-
     /// <summary>
     /// 攻撃コマンド実行用コルーチン。
-    /// Xキーまたはコントローラーボタン0で攻撃や魔法、じゃんけんを実行します。
     /// </summary>
     IEnumerator atackcomand(int num)
     {
-        if (Input.GetKeyDown(KeyCode.X) || Input.GetKeyDown(KeyCode.Joystick1Button1)&&Gamemaneger.Instance.PlayerTrun)
+        if (Input.GetKeyDown(KeyCode.X) || Input.GetKeyDown(KeyCode.Joystick1Button1) && Gamemaneger.Instance.PlayerTrun)
         {
-            if (Gamemaneger.Instance.Turn||Gamemaneger.Instance.Enemykaihuku)
+            if (Gamemaneger.Instance.Turn || Gamemaneger.Instance.Enemykaihuku)
             {
                 Gamemaneger.Instance.PlayerTrun = false;
                 yield break;
             }
 
-           
-                arrowmaneger.SetActive(false);
+            arrowmaneger.SetActive(false);
             Gamemaneger.Instance.Select = false;
             StartCoroutine(AudioManeger.Ins.decision(source));
             Gamemaneger.Instance.bgmvolume = Gamemaneger.Instance.minbgmvolume;
@@ -264,74 +252,54 @@ public class Casol : ActionButton
             {
                 switch (count_V)
                 {
-                    case 0:
-                        //連続攻撃
-                        if (num == 0 && Gamemaneger.Instance.Mp >= 20)
+                    case (int)Comand.Atack:
+                        if (num == (int)AtackComand.ComboAttack && Gamemaneger.Instance.Mp >= ComboAttackMpCost)
                         {
-                            base.isatack(0);
-                          
-
+                            base.isatack((int)AtackComand.ComboAttack);
                         }
-
-                        //単発攻撃
-                        else if (num == 1 && Gamemaneger.Instance.Mp >= 10)
+                        else if (num == (int)AtackComand.SingleAttack && Gamemaneger.Instance.Mp >= SingleAttackMpCost)
                         {
-                            base.isatack(1);
-                           
-
+                            base.isatack((int)AtackComand.SingleAttack);
                         }
-                        else if(num==2&&Gamemaneger.Instance.Mp>=30)
+                        else if (num == (int)AtackComand.ThreeStageAttack && Gamemaneger.Instance.Mp >= ThreeStageAttackMpCost)
                         {
-                            base.isatack(2);
+                            base.isatack((int)AtackComand.ThreeStageAttack);
                         }
-                        arrowmaneger.SetActive(false);
                         selection = false;
                         break;
-                    case 1:
 
-                        //体力回復
-                        if (num == 1 && Gamemaneger.Instance.Mp >= 50)
+                    case (int)Comand.Magic:
+                        if (num == (int)MagicComand.StaminaRecovery && Gamemaneger.Instance.Mp >= StaminaRecoveryMpCost)
                         {
-                            base.magic(1);
-                            arrowmaneger.SetActive(false);
+                            base.magic((int)MagicComand.StaminaRecovery);
                             selection = false;
-                            StartCoroutine(Player.PlayerDame(Color.green,10));
+                            StartCoroutine(Player.PlayerDame(Color.green, 10));
                         }
-
-                        //MP回復
-                        else if(num==0)
+                        else if (num == (int)MagicComand.MpRecovery)
                         {
-                            base.magic(0);
-                            arrowmaneger.SetActive(false);
+                            base.magic((int)MagicComand.MpRecovery);
                             selection = false;
-                            StartCoroutine(Player.PlayerDame(Color.blue,10));
+                            StartCoroutine(Player.PlayerDame(Color.blue, 10));
                         }
-
-                        else if (num == 2&&Gamemaneger.Instance.Mp>=80)
+                        else if (num == (int)MagicComand.AttackPowerUp && Gamemaneger.Instance.Mp >= AttackPowerUpMpCost)
                         {
-                            base.magic(2);
-                            arrowmaneger.SetActive(false);
+                            base.magic((int)MagicComand.AttackPowerUp);
                             selection = false;
-
-                            //オレンジ
-                            Color color = new Color(255,164,0,255);
+                            Color color = new Color(255, 164, 0, 255); // オレンジ
                             StartCoroutine(Player.PlayerDame(color, 10));
                         }
-                            break;
-                    case 2:
-                        //じゃんけん選択
+                        break;
+
+                    case (int)Comand.Zyanken:
                         base.Zyankenselction((Result)num);
-                        arrowmaneger.SetActive(false);
                         Gamemaneger.Instance.startzanken = true;
                         selection = false;
                         break;
                 }
             }
-
         }
         yield return null;
     }
-
     /// <summary>
     /// コマンド選択状態をリセットするコルーチン。
     /// </summary>
@@ -344,4 +312,31 @@ public class Casol : ActionButton
         selection = false;
         yield return null;
     }
+}
+public enum Comand
+{
+    Atack,
+    Magic,
+    Zyanken
+}
+
+public enum AtackComand
+{
+    ComboAttack,
+    SingleAttack,
+    ThreeStageAttack
+}
+
+public enum MagicComand
+{
+    MpRecovery,
+    StaminaRecovery,
+    AttackPowerUp
+}
+
+public enum ComandNum
+{
+    Comand1,
+    Comand2,
+    Comand3,
 }

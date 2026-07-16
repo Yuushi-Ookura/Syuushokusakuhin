@@ -8,6 +8,11 @@ using UnityEngine;
 /// </summary>
 public class Zyankenkekka : MonoBehaviour
 {
+    const int MAXexp=100; // 経験値の最大値
+    const int Minxp=90;
+  
+  
+
     // じゃんけん結果を表示するTextMeshProUGUI
     [SerializeField] TextMeshProUGUI ResultText;
     // 結果テキストの配列（Inspectorで設定、非表示）
@@ -73,7 +78,7 @@ public class Zyankenkekka : MonoBehaviour
         }
 
         // numが1なら敵の手を表示
-        if (num == 1)
+        if (num == (int)Procedure.Openhand)
         {
             switch (Gamemaneger.Instance.Enemyzyankennum)
             {
@@ -90,7 +95,7 @@ public class Zyankenkekka : MonoBehaviour
         }
 
         // numが2なら勝敗判定と結果表示
-        if (num == 2)
+        if (num == (int)Procedure.Rizalt)
         {
             // 一度だけ判定するためResultをfalseに
             Gamemaneger.Instance.Result = false;
@@ -132,11 +137,11 @@ public class Zyankenkekka : MonoBehaviour
                 enemy_audioSource.Play();
 
                 // 敵の死亡フラグを立てる
-                Gamemaneger.Instance.Die[2] = true;
+                Gamemaneger.Instance.Die[(int)WhoDie.Enemy] = true;
 
                 // 経験値をランダムで加算
 
-                    exp = Random.Range(90, 100);
+                    exp = Random.Range(Minxp, MAXexp);
                     Gamemaneger.Instance.Experience += exp;
                     Gamemaneger.Instance.Experience2 += exp;
 
@@ -161,11 +166,12 @@ public class Zyankenkekka : MonoBehaviour
         }
 
         // numが3ならリセット処理
-        if (num == 3)
+        if (num == (int)Procedure.Tie)
         {
             ResultText.text = null;
             Gamemaneger.Instance.isaction = true;
             num = 0;
+            Gamemaneger.Instance.startzanken=false;
         }
     }
 }
@@ -178,4 +184,11 @@ public enum Result
     Gu = 0,    // グー
     Choki = 1, // チョキ
     Pa = 2,    // パー
+}
+
+public enum Procedure
+{
+    Openhand=1,
+    Rizalt,
+    Tie
 }

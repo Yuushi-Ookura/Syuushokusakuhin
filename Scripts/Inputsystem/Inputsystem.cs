@@ -1,6 +1,7 @@
 ﻿using System.Collections;
 using System.Collections.Generic;
 using System.ComponentModel.Design.Serialization;
+using TMPro;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.Playables;
@@ -9,9 +10,17 @@ using UnityEngine.Playables;
 public class Inputsystem : ActionButton
 {
     public static Inputsystem Ins { get; private set; }
+
+    // --- マジックナンバー対策の定数 ---
+        // 卒展モードでロードするシーン番号
+    private const int ENEMY_SPAWN_RATE_MAX = 100;     // 敵の出現確率を100%にする値（テスト用）
+    private const float TIME_SCALE_PAUSED = 0f;       // 一時停止時のTime.timeScale
+    private const float TIME_SCALE_NORMAL = 1f;       // 通常時のTime.timeScale
+    private const double TIMELINE_RESET_TIME = 0d;    // タイムライン再生位置のリセット値
+
     // ステータスUIオブジェクト（メイン）
     [SerializeField] PlayableDirector StatacuPanel;
-    [SerializeField] GameObject panel,settingPanel;
+    [SerializeField] GameObject panel, settingPanel;
     [SerializeField] GameObject statasuManeger;
     // ステータスUIオブジェクト（サブ）とレベルアップボタン
     [SerializeField] GameObject StatacuUI2, LV_Upbutton;
@@ -19,7 +28,7 @@ public class Inputsystem : ActionButton
     public bool isstop;
 
     // UIの表示状態管理フラグ
-    [SerializeField] public bool  active;
+    [SerializeField] public bool active;
 
 
     // スクリプタブルオブジェクト（敵の出現確率設定用）
@@ -33,22 +42,25 @@ public class Inputsystem : ActionButton
     // メッシュオブジェクト（切り替え用）
     [SerializeField] Mesh Mesh2;
 
-    
+
     // メッシュオブジェクト（切り替え用）
     [SerializeField] Mesh Mesh3;
 
     [SerializeField] AudioSource PlayerMoove;
 
-    [SerializeField] GameObject Buttons,Quest;
+    [SerializeField] GameObject Buttons, Quest;
 
     [Header("インプットシステム系")]
     [SerializeField] InputActionAsset PlayerInput;
 
     private InputAction settingAction;
+    private InputAction OpenStats;
 
+    //参照
+    [HideInInspector] public bool TaimeLinStop;
     private void Awake()
     {
-        if (Ins ==null)
+        if (Ins == null)
         {
             Ins = this;
         }
@@ -57,27 +69,25 @@ public class Inputsystem : ActionButton
     void Start()
     {
         // 初期状態ではステータスUIを非表示にする
-       //StatacuPanel.gameObject.SetActive(false);
-       //panel.SetActive(false);
+        //StatacuPanel.gameObject.SetActive(false);
+        //panel.SetActive(false);
         statasuManeger.SetActive(false);
         Buttons.SetActive(false);
         Cursor.lockState = CursorLockMode.Locked;
         Cursor.visible = false;
-        
+
         settingAction = PlayerInput.FindAction("settingInput/Settei");
         settingAction.Enable();
+        OpenStats = PlayerInput.FindAction("ActivInput/OpenStats");
+        OpenStats.Enable();
+
     }
 
     // Updateは毎フレーム呼ばれ、入力処理やUI更新を行う
 
     void Update()
     {
-        //卒展専用
-        if (Input.GetKeyDown(KeyCode.Alpha9)&&Gamemaneger.Instance.sotsuten_mode)
-        {
-
-            StartCoroutine(scenemaneger.Inc.LoadScene(0));
-        }
+      
         // Iキーまたはコントローラーのボタン2でステータスUIの表示/非表示を切り替え
 
         // レベルアップ可能な場合、レベルアップボタンを表示
@@ -90,11 +100,12 @@ public class Inputsystem : ActionButton
             LV_Upbutton.SetActive(false);
         }
         // コントローラーのボタン3でレベルアップ実行
-        if (Input.GetKeyDown(KeyCode.Tab) || Input.GetKeyDown(KeyCode.Joystick1Button1))
+        if (OpenStats.WasPerformedThisFrame())
         {
             isstop = true;
-         
-         
+
+            TaimeLinStop = false;
+
 
 
             switch (active)
@@ -106,18 +117,18 @@ public class Inputsystem : ActionButton
                     // サブUIを表示
                     // ゲームの時間を通常に戻す
                     active = false;
-                   
-                   
-                   
+
+
+
                     break;
                 case false:
-                   
+
 
                     StatacuPanel.Play();
-                     // メインUIを表示
+                    // メインUIを表示
                     //StatacuUI2.SetActive(false); // サブUIを非表示
                     PlayerMoove.Stop();
-                     // ゲームの時間を停止
+                    // ゲームの時間を停止
                     active = true;
                     Quest.SetActive(false);
 
@@ -132,15 +143,18 @@ public class Inputsystem : ActionButton
 
             }
         }
-        if (settingAction.WasPressedThisFrame()) 
+        if (settingAction.WasPressedThisFrame())
         {
             settingPanel.SetActive(!settingPanel.activeSelf);
-          
+
             if (settingPanel.activeSelf)
-                Time.timeScale = 0;
+                Time.timeScale = TIME_SCALE_PAUSED;
             else
-                Time.timeScale = 1;
+                Time.timeScale = TIME_SCALE_NORMAL;
         }
+
+        //===ここから下はデバック作業を行うためのコード群===
+
 
         // デモモードでない場合はテスト機能を無効化
         if (!Gamemaneger.Instance.Demo)
@@ -151,50 +165,53 @@ public class Inputsystem : ActionButton
         // Zキーで敵の出現確率を100%に設定
         if (Input.GetKeyDown(KeyCode.Z))
         {
-            rand.EnemyRandmu = 100;
+            rand.EnemyRandmu = ENEMY_SPAWN_RATE_MAX;
         }
         // 数字キー1で敵の数を1に設定
         if (Input.GetKeyDown(KeyCode.Alpha1))
         {
-            Gamemaneger.Instance.Enemynum = 1;
+            Gamemaneger.Instance.Enemynum = (int)Enemys.Mushroom;
         }
         // 数字キー2で敵の数を2に設定
-        if (Input.GetKeyDown(KeyCode.Alpha2)) {
-            Gamemaneger.Instance.Enemynum = 2;
+        if (Input.GetKeyDown(KeyCode.Alpha2))
+        {
+            Gamemaneger.Instance.Enemynum = (int)Enemys.Togezo;
         }
         // 数字キー3で敵の数を3に設定
-        if (Input.GetKeyDown(KeyCode.Alpha3)) {
-            Gamemaneger.Instance.Enemynum = 3;
+        if (Input.GetKeyDown(KeyCode.Alpha3))
+        {
+            Gamemaneger.Instance.Enemynum = (int)Enemys.Cactus;
         }
         // 数字キー4で敵の数を4に設定
-        if (Input.GetKeyDown(KeyCode.Alpha4)) {
-            Gamemaneger.Instance.Enemynum = 4;
+        if (Input.GetKeyDown(KeyCode.Alpha4))
+        {
+            Gamemaneger.Instance.Enemynum = (int)Enemys.Mushroom;
         }
         // 数字キー5で敵の数を5に設定
-        if (Input.GetKeyDown(KeyCode.Alpha5)) {
-            Gamemaneger.Instance.Enemynum = 5;
+        if (Input.GetKeyDown(KeyCode.Alpha5))
+        {
+            Gamemaneger.Instance.Enemynum = (int)Enemys.Skeleton;
         }
-        // Cキー（現在は未実装）
+        // Cキーセーブデータ削除
         if (Input.GetKeyDown(KeyCode.C))
         {
             // 将来的な機能拡張用
-        }
-       
-        // Bキーでボス敵フラグを有効化
-        if (Input.GetKeyDown(KeyCode.B)) {
-            Gamemaneger.Instance.bossenemy = true;
-        }
-        if (Input.GetKeyDown(KeyCode.Q))
-        {
             SaveManeger.Instance.Delete();
         }
+
+        // Bキーでボス敵フラグを有効化
+        if (Input.GetKeyDown(KeyCode.B))
+        {
+            Gamemaneger.Instance.bossenemy = true;
+        }
+
     }
-   public void TimeLine()
+    public void TimeLine()
     {
         StatacuPanel.Pause();
         StatacuUI2.SetActive(false);
-      //Buttons.SetActive(true);
-       
+        //Buttons.SetActive(true);
+        TaimeLinStop = true;
 
     }
     public void Statasu()
@@ -203,9 +220,20 @@ public class Inputsystem : ActionButton
 
         //panel.SetActive(true);
         StatacuUI2.SetActive(true);
-        StatacuPanel.time = 0;
+        StatacuPanel.time = TIMELINE_RESET_TIME;
         StatacuPanel.Pause();
         isstop = false;
+        TaimeLinStop = false;
+
         //Buttons.SetActive(false);
     }
+}
+public enum Enemys 
+{
+    Slime=1,
+    Togezo=2,
+    Cactus,
+    Mushroom,
+    Skeleton,
+
 }

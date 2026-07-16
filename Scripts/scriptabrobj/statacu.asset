@@ -13,13 +13,13 @@ MonoBehaviour:
   m_Name: statacu
   m_EditorClassIdentifier: 
   EnemyRandmu: 0
-  LV_up: 1
-  EXP: 100
+  LV_up: 2
+  EXP: 300
   LVup: 
-  kye: 0
-  Atack_Player: 10
-  HPup: 0
+  kye: 3
+  Atack_Player: 1000
+  HPup: 30
   Atack_Enemy: 5
   playerzannki: 5
   continuecount: 0
-  Chastcount: 7
+  Chastcount: 3

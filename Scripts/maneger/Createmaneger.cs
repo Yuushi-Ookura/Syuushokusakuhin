@@ -30,18 +30,7 @@ public class Createmaneger : MonoBehaviour
 
                 normalAudio.clip = normalBGM[Gamemaneger.Instance.Enemynum];
                 normalAudio.Play();
-                switch (Gamemaneger.Instance.Enemynum)
-                {
-                    case 1: StartCoroutine(audio(0.05f, 0.03f, 0.05f)); break;
-
-                    case 2: StartCoroutine(audio(0.2f, 0.03f, 0.2f)); break;
-
-                    case 3: StartCoroutine(audio(0.1f, 0.04f, 0.1f)); break;
-
-                    case 4: StartCoroutine(audio(0.08f, 0.03f, 0.08f)); break;
-
-                    case 5: StartCoroutine(audio(0.1f, 0.04f, 0.1f)); break;
-                }
+              
             }
 
 
@@ -52,12 +41,13 @@ public class Createmaneger : MonoBehaviour
                 cloane.transform.rotation = oya.transform.rotation;
                 SkinnedMeshRenderer EnemyMeshuu = cloane.GetComponentInChildren<SkinnedMeshRenderer>(true);
                 enemy.EnemyMeshe = EnemyMeshuu;
+                EnemyAtack = cloane.GetComponentInChildren<PlayableDirector>();
 
-             
+
 
 
                 BossBGM.Play();
-                StartCoroutine(audio(0.2f, 0.03f, 0.2f));
+              
 
             }
         }
@@ -75,37 +65,29 @@ public class Createmaneger : MonoBehaviour
                 normalAudio.clip = normalBGM[Gamemaneger.Instance.Enemynum];
 
                 normalAudio.Play();
-                switch (Gamemaneger.Instance.Enemynum)
-                {
-                    case 1: StartCoroutine(audio(0.05f, 0.03f, 0.05f)); break;
-
-                    case 2: StartCoroutine(audio(0.2f, 0.03f, 0.2f)); break;
-
-                    case 3: StartCoroutine(audio(0.1f, 0.04f, 0.1f)); break;
-
-                    case 4: StartCoroutine(audio(0.08f, 0.03f, 0.08f)); break;
-
-                    case 5: StartCoroutine(audio(0.1f, 0.04f, 0.1f)); break;
-                }
+             
 
             }
 
 
             if (Gamemaneger.Instance.bossenemy == true)
             {
-                Createenemy(Gamemaneger.Instance.Enemynum);
+
+                GameObject cloane = Instantiate(bossenemy2, oya);
+                cloane.transform.position = oya.transform.position;
+                cloane.transform.rotation = oya.transform.rotation;
+                SkinnedMeshRenderer EnemyMeshuu = cloane.GetComponentInChildren<SkinnedMeshRenderer>(true);
+                enemy.EnemyMeshe = EnemyMeshuu;
+                EnemyAtack = cloane.GetComponentInChildren<PlayableDirector>();
+
 
 
                 BossBGM.Play();
-                StartCoroutine(audio(0.2f, 0.03f, 0.2f));
+                
             }
         }
     }
-    // Start is called before the first frame update
-    void Start()
-    {
-      
-    }
+   
 
     /// <summary>
     /// 敵の生成処理
@@ -126,15 +108,6 @@ public class Createmaneger : MonoBehaviour
      
     }
 
-    // Update is called once per frame
-    void Update()
-    {
-      
-       
-    }
-    IEnumerator audio(float max,float min,float First)
-    {
-      
-        yield return null;
-    }
+ 
+  
 }

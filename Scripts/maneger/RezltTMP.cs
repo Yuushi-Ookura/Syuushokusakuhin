@@ -40,58 +40,7 @@ const string MOUSUBUTTON = "";
                 this.enabled = false;
                 break;
             case Who.Enemy:
-                switch (Gamemaneger.Instance.Enemynum)
-                {
-                    case 1:
-                        if (rezlt == null)
-                        {
-                            rezlt = "You Lose:\n" + "スライムに負けました。\n"+MOUSUBUTTON;
-                        }
-                        StartCoroutine(rezulttext(Who.Enemy));
-                        this.enabled = false;
-
-
-
-                        break;
-                    case 2:
-                        if (rezlt==null)
-                        {
-                            rezlt = "You Lose:\n" + "トゲゾウに負けました。\n"+MOUSUBUTTON;
-                        }
-                        StartCoroutine(rezulttext(Who.Enemy));
-                        this.enabled = false;
-
-
-                        break;
-                    case 3:
-                        if (rezlt == null)
-                        {
-                            rezlt = "You Lose:\n" + "サボテンマンに負けました。\n" + MOUSUBUTTON;
-                        }
-                        StartCoroutine(rezulttext(Who.Enemy));
-                        this.enabled = false;
-
-                        break;
-                    case 4:
-                        if (rezlt == null)
-                        {
-                            rezlt ="You Lose:\n" + "キノコ星人に負けました。\n" + MOUSUBUTTON;
-                        }
-                        StartCoroutine(rezulttext(Who.Enemy));
-
-                        this.enabled = false;
-                        break;
-                    case 5:
-                        if (rezlt == null)
-                        {
-                            rezlt = "You Lose:\n" + "スケルトンに負けました。\n" + MOUSUBUTTON;
-                        }
-                        StartCoroutine(rezulttext(Who.Enemy));
-                        this.enabled = false;
-
-                        break;
-                  
-                }
+               
 
                 if (Gamemaneger.Instance.bossenemy)
                 {
@@ -104,8 +53,62 @@ const string MOUSUBUTTON = "";
                     this.enabled = false;
 
                 }
+                else
+                {
+                    switch (Gamemaneger.Instance.Enemynum)
+                    {
+                        case 1:
+                            if (rezlt == null)
+                            {
+                                rezlt = "You Lose:\n" + "スライムに負けました。\n" + MOUSUBUTTON;
+                            }
+                            StartCoroutine(rezulttext(Who.Enemy));
+                            this.enabled = false;
 
-                break;
+
+
+                            break;
+                        case 2:
+                            if (rezlt == null)
+                            {
+                                rezlt = "You Lose:\n" + "トゲゾウに負けました。\n" + MOUSUBUTTON;
+                            }
+                            StartCoroutine(rezulttext(Who.Enemy));
+                            this.enabled = false;
+
+
+                            break;
+                        case 3:
+                            if (rezlt == null)
+                            {
+                                rezlt = "You Lose:\n" + "サボテンマンに負けました。\n" + MOUSUBUTTON;
+                            }
+                            StartCoroutine(rezulttext(Who.Enemy));
+                            this.enabled = false;
+
+                            break;
+                        case 4:
+                            if (rezlt == null)
+                            {
+                                rezlt = "You Lose:\n" + "キノコ星人に負けました。\n" + MOUSUBUTTON;
+                            }
+                            StartCoroutine(rezulttext(Who.Enemy));
+
+                            this.enabled = false;
+                            break;
+                        case 5:
+                            if (rezlt == null)
+                            {
+                                rezlt = "You Lose:\n" + "スケルトンに負けました。\n" + MOUSUBUTTON;
+                            }
+                            StartCoroutine(rezulttext(Who.Enemy));
+                            this.enabled = false;
+
+                            break;
+
+                    }
+                }
+                    break;
                
         }
        

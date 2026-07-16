@@ -10,23 +10,23 @@ using UnityEngine.UI;
 
 public class QuestManeger : MonoBehaviour
 {
+    const int QuestCount = 3;
+
     public static QuestManeger Ins { get; private set; }
     [SerializeField] Slider questSlider, PeaceSlider;
     [SerializeField] GameObject[] Questyazirusi,button;
     [SerializeField] TextMeshProUGUI text;
     [SerializeField] Button[] Buttons;
     [SerializeField] public bool Quest1_Clear, Quest2_Clear, Quest3_Clear;
-    //[SerializeField] TextMeshProUGUI questcount;
-    int num;
+  
+   
 
     [SerializeField] InputActionAsset inputActions;
     [SerializeField,HideInInspector] InputAction Up,down;
 
     [SerializeField] Scriptobj_S stetas;
 
-    Coroutine coroutine;
-    Coroutine coroutine2;
-    Coroutine coroutine3;
+
 
     // Start is called0 before the first frame update
     void Start()
@@ -73,10 +73,16 @@ public class QuestManeger : MonoBehaviour
 
 
 
-       
-        quest1();
-         quest2();
-        quest3();
+        if (stetas.kye <= QuestCount)
+        {
+            quest1();
+            quest2();
+            quest3();
+        }
+        else
+        {
+            stetas.kye = QuestCount;
+        }
         
 
     }
@@ -84,12 +90,9 @@ public class QuestManeger : MonoBehaviour
    
     private void getkey()
     {
-        stetas.kye += 1;
+        stetas.kye ++;
     }
-    public enum Enemycount
-    {
-        kannryou=5,
-    }
+  
     public void quest1()
     {
 
@@ -97,12 +100,12 @@ public class QuestManeger : MonoBehaviour
         if (Gamemaneger.Instance.Slimesuu_killCount >= questSlider.maxValue
            &&!Quest1_Clear)
         {
-            num = 0;
+            
            
                getkey();
 
             
-            button[num].SetActive(true);
+            button[(int)Quest.ClearButton_1].SetActive(true);
             Quest1_Clear = true;
         }
     }
@@ -119,8 +122,8 @@ public class QuestManeger : MonoBehaviour
         if (Gamemaneger.Instance.strings.Count == (int)Enemycount.kannryou
             &&!Quest2_Clear)
         {
-            num = 1;
-            button[num].SetActive(true);
+          
+            button[(int)Quest.ClearButton_2].SetActive(true);
             getkey();
             Quest2_Clear = true;
         }
@@ -136,8 +139,8 @@ public class QuestManeger : MonoBehaviour
         PeaceSlider.value = Gamemaneger.Instance.pease;
         if (Gamemaneger.Instance.pease>= PeaceSlider.maxValue&&!Quest3_Clear)
         {
-            num = 2;
-            button[num].SetActive(true);
+        
+            button[(int)Quest.Clear_Button_3].SetActive(true);
            Quest3_Clear = true;
             getkey();
 
@@ -145,4 +148,14 @@ public class QuestManeger : MonoBehaviour
 
     }
 }
+public enum Enemycount
+{
+    kannryou = 2,
+}
 
+public enum Quest
+{
+    ClearButton_1 = 0,
+    ClearButton_2 = 1,
+    Clear_Button_3 = 2,
+}

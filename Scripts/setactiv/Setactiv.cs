@@ -85,8 +85,10 @@ public class setactiv : MonoBehaviour
                 game3.SetActive(false); // どちらも非選択時は非表示
                 break;
         }
+
+
         // 魔法演出の進行管理
-        // ismagic[0]: MP回復魔法, ismagic[1]: HP回復魔法の発動フラグ
+        // ismagic[0]: MP回復魔法, ismagic[1]: HP回復魔法の発動フラグ,ismagic[2]: 攻撃力アップ魔法の発動フラグ
         switch (Gamemaneger.Instance.ismagic[0], Gamemaneger.Instance.ismagic[1], Gamemaneger.Instance.ismagic[2])
         {
             case (true, false,false):
@@ -100,7 +102,7 @@ public class setactiv : MonoBehaviour
                     Gamemaneger.Instance.isaction = true;
 
                     Gamemaneger.Instance.ismagic[0] = false; // HP回復魔法フラグをリセット
-                    time = 0; // 経過時間をリセット
+                    time = default; // 経過時間をリセット
                 }
                 break;
             case (false, true, false):
@@ -112,7 +114,7 @@ public class setactiv : MonoBehaviour
                 {
                     Gamemaneger.Instance.isaction = true;
                     Gamemaneger.Instance.ismagic[1] = false; // MP回復魔法フラグをリセット
-                    time = 0; // 経過時間をリセット
+                    time = default; // 経過時間をリセット
                 }
                 break;
             case (false, false, true):
@@ -123,7 +125,7 @@ public class setactiv : MonoBehaviour
                 {
                     Gamemaneger.Instance.isaction = true;
                     Gamemaneger.Instance.ismagic[2] = false; // MP回復魔法フラグをリセット
-                    time = 0; // 経過時間をリセット
+                    time = default; // 経過時間をリセット
                 }
                 break;
         }
@@ -142,7 +144,7 @@ public class setactiv : MonoBehaviour
                         Debug.Log("isaction");
                         Gamemaneger.Instance.Enemykaihuku = false;
                         Gamemaneger.Instance.PlayerTrun = true;
-                        time = 0;
+                        time = default;
                     }
                     break;
             }

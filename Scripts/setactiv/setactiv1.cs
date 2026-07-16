@@ -18,7 +18,8 @@ public class setactiv1 : MonoBehaviour
     [SerializeField] Scriptobj_S scriptobj;
     [SerializeField] GameObject Panel;
     [SerializeField] AudioSource textaudio;
-    [SerializeField] GameObject[] button;
+    [SerializeField] GameObject YesButton;
+    [SerializeField] GameObject NoButton;
   [SerializeField] public  bool ButtonActive;
     // Start is called before the first frame update
     void Start()
@@ -45,8 +46,8 @@ public class setactiv1 : MonoBehaviour
            Cursor.lockState= CursorLockMode.Confined;
             Cursor.visible= true;
         }
-        button[0].SetActive(ButtonActive);
-        button[1].SetActive(ButtonActive);
+      YesButton.SetActive(ButtonActive);
+        NoButton.SetActive(ButtonActive);
         test = scriptobj.Atack_Player.ToString();
     }
     private void OnCollisionEnter(Collision collision)
@@ -70,7 +71,7 @@ public class setactiv1 : MonoBehaviour
             
             Inputsystem.Ins.isstop = true;
 
-            Debug.Log("DFSA");
+          
            
             text.text = null;
         }

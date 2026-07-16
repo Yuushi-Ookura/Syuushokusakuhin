@@ -20,7 +20,7 @@ public class countTMP : MonoBehaviour
         }
         else
         {
-            setumeitext.text = "Bボタンでステータス画面を表示します!";
+            setumeitext.text = "LTボタンでステータス画面を表示します!";
         }
         
     }

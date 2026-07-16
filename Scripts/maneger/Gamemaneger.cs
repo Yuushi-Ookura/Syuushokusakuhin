@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.Threading;
 using UnityEngine;
+using UnityEngine.InputSystem;
 using UnityEngine.UIElements;
 using static PlayerStatusText;
 
@@ -131,10 +132,10 @@ public class Gamemaneger : MonoBehaviour
 
 
     // Start is called before the first frame update
-
+  
     public void Awake()
     {
-       
+      
 
         if (Instance == null)
         {

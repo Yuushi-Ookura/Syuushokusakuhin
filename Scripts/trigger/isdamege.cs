@@ -104,9 +104,7 @@ public class isdamege : MonoBehaviour
 
         StartCoroutine(PlayerDame(Color.red,maxCpunt));
 
-        yield return new WaitForSeconds(1f);
-
-        DamageText.text = null;
+     
 
         yield return null;
     }
@@ -125,7 +123,10 @@ public class isdamege : MonoBehaviour
             player.material.color = Color.black;
 
         }
+        yield return new WaitForSeconds(1f);
 
+        DamageText.text = null;
+        
 
         yield return null;
 

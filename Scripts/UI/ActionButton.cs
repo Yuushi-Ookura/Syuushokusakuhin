@@ -62,19 +62,19 @@ public class ActionButton : MonoBehaviour
     {
         switch (num)
         {
-            case 1:
+            case(int)Comand.Atack:
                 // 攻撃選択
                 Gamemaneger.Instance.Atack_selection = true;
                 Gamemaneger.Instance.magic_selection = false;
                 Gamemaneger.Instance.Zyankenselection = false;
                 break;
-            case 2:
+            case (int)Comand.Magic:
                 // 魔法選択
                 Gamemaneger.Instance.magic_selection = true;
                 Gamemaneger.Instance.Atack_selection = false;
                 Gamemaneger.Instance.Zyankenselection = false;
                 break;
-            case 3:
+            case(int)Comand.Zyanken:
                 // じゃんけん選択
                 Gamemaneger.Instance.Zyankenselection = true;
                 Gamemaneger.Instance.magic_selection = false;
@@ -101,13 +101,13 @@ public class ActionButton : MonoBehaviour
         // 攻撃ごとのMP消費
         switch (num)
         {
-            case 0:
+            case (int)AtackComand.ComboAttack:
                 Gamemaneger.Instance.Mp -= 20;
                 break;
-            case 1:
+            case (int)AtackComand.SingleAttack:
                 Gamemaneger.Instance.Mp -= 10;
                 break;
-            case 2:
+            case (int)AtackComand.ThreeStageAttack:
                 Gamemaneger.Instance.Mp -= 30;
                 
                 break;
@@ -130,7 +130,7 @@ public class ActionButton : MonoBehaviour
 
         switch (num)
         {
-            case 0:
+            case (int)MagicComand.MpRecovery:
                 // MP回復魔法
                 if (Gamemaneger.Instance.Mp <= 100)
                 {
@@ -138,7 +138,7 @@ public class ActionButton : MonoBehaviour
                     setactiv.Ins.MP_particle.Play();
                 }
                 break;
-            case 1:
+            case (int)MagicComand.StaminaRecovery:
                 // HP回復魔法
                 if (Gamemaneger.Instance.enemyatack <= 100 + statasu.HPup)
                 {
@@ -151,7 +151,7 @@ public class ActionButton : MonoBehaviour
                     Gamemaneger.Instance.enemyatack = 0;
                 }
                 break;
-            case 2:
+            case (int)MagicComand.AttackPowerUp:
                 if (!Gamemaneger.Instance.atackUp)
                 {
                     Gamemaneger.Instance.AtackUPBahu += 30;

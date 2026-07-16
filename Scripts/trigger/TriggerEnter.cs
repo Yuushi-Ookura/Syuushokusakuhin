@@ -46,84 +46,93 @@ public class triggerenter : MonoBehaviour
 
     }
     //敵に当たったら    
-    public void OnTriggerEnter(Collider other)
+    //public void OnTriggerEnter(Collider other)
+    //{
+      
+
+
+    //    if (other.tag == "enmy")
+    //    {
+
+    //        switch (Gamemaneger.Instance.isdamage)
+    //        {
+    //            case false:
+    //                //switch文は敵の攻撃力を100加算
+    //                switch (Gamemaneger.Instance.Turn)
+    //                {
+    //                    case false:
+    //                        //プレイヤーの攻撃力を100加算
+
+    //                        StartCoroutine(atack());
+
+    //                        break;
+    //                }
+    //                break;
+
+
+    //        }
+
+    //    }
+
+    //    if (other.CompareTag("enemyatack2"))
+    //    {
+    //        switch (Gamemaneger.Instance.isdamage)
+    //        {
+    //            case false:
+    //                //switch文は敵の攻撃力を100加算
+    //                switch (Gamemaneger.Instance.Turn)
+    //                {
+    //                    case false:
+    //                        //プレイヤーの攻撃力を100加算
+    //                        StartCoroutine(atack());
+    //                        break;
+    //                }
+    //                break;
+
+
+    //        }
+    //    }
+    //    if (other.CompareTag("isdamege_k"))
+    //    {
+    //        switch (Gamemaneger.Instance.isdamage)
+    //        {
+    //            case false:
+    //                //switch文は敵の攻撃力を100加算
+    //                switch (Gamemaneger.Instance.Turn)
+    //                {
+    //                    case false:
+    //                        //プレイヤーの攻撃力を100加算
+    //                        StartCoroutine(atack());
+    //                        break;
+    //                }
+    //                break;
+
+
+    //        }
+    //    }
+    //    if (other.CompareTag("skeruton"))
+    //    {
+    //        StartCoroutine(atack());
+    //    }
+    //    if (other.CompareTag("Dragon"))
+    //    {
+    //        StartCoroutine(atack());
+    //    }
+
+    //}
+
+    public void EnemyAtack()
     {
-        if (_playerAtackAudio <enemy_audio.atack_audioClip.Length)
+        if (_playerAtackAudio < enemy_audio.atack_audioClip.Length)
         {
             AtackAudio.clip = enemy_audio.atack_audioClip[_playerAtackAudio];
             AtackAudio.Play();
-          
+
         }
-     
+        StartCoroutine(atack());
 
-        if (other.tag == "enmy")
-        {
-
-            switch (Gamemaneger.Instance.isdamage)
-            {
-                case false:
-                    //switch文は敵の攻撃力を100加算
-                    switch (Gamemaneger.Instance.Turn)
-                    {
-                        case false:
-                            //プレイヤーの攻撃力を100加算
-
-                            StartCoroutine(atack());
-
-                            break;
-                    }
-                    break;
-
-                
-            }
-           
-        }
-      
-        if (other.CompareTag("enemyatack2"))
-        {
-            switch (Gamemaneger.Instance.isdamage)
-            {
-                case false:
-                    //switch文は敵の攻撃力を100加算
-                    switch (Gamemaneger.Instance.Turn)
-                    {
-                        case false:
-                            //プレイヤーの攻撃力を100加算
-                            StartCoroutine(atack());
-                            break;
-                    }
-                    break;
-
-              
-            }
-        }
-        if (other.CompareTag("isdamege_k"))
-        {
-            switch (Gamemaneger.Instance.isdamage)
-            {
-                case false:
-                    //switch文は敵の攻撃力を100加算
-                    switch (Gamemaneger.Instance.Turn)
-                    {
-                        case false:
-                            //プレイヤーの攻撃力を100加算
-                            StartCoroutine(atack());
-                            break;
-                    }
-                    break;
-
-               
-            }
-        }
-        if (other.CompareTag("skeruton"))
-        {
-            StartCoroutine(atack());
-        }
-        if(other.CompareTag("Dragon")){
-            StartCoroutine(atack());
-        }
-       
     }
+
     IEnumerator atack()
     {
         int atack;
